@@ -1,0 +1,38 @@
+/*Intuition :-
+    1) Proshner moddhe jei n er value dewa ta obossoi kuno ekta even number hobe .
+    Tarmane always duita shoman size er group e vaag kora shomvob . 
+
+    2) n songkhok element theke r songkhok element niye nCr songkhok different group
+    toiri hote pare . Ekhane r er value n / 2 er shoman . 
+
+    3) Duita vinno group toiri holo jekhane(n/2 ba r) songkhok element royeche . Ekhon
+    ekhane [1,3,5] er jonno [2,4,6] jemon count hoyeche thik temon [2,4,6] er jonno 
+    [1,3,5] count hoise . Er jonno nCr/2 korte hobe .
+
+    4) Ekhon group er moddhe jei element gula geche tara abar nijeder moddhe vinno vinno
+    vabe sojjito hote pare .
+
+    (***) n songkhok element jokhon linear arrangement e thake tokhon total different 
+    groups toiri hote pare n ! songkhok , kintu eigular moddhe onekgula ache jara
+    circular arrangement e different group hishabe count hoy na . Tai circular arrangement
+    e n songkhok element niye (n-1)! different groups toiri hote pare . 
+
+    [1,2,3,4] - [2,3,4,1] - [3,4,1,2] - [4,1,2,3] eigula circular arrangement e equal .
+    Ei rokom vabe n! elements total (n!/n) = (n-1)! ta distinct group toiri kore . 
+
+    5) Total distinct Circular Groups = nCr/2 * (r-1)! * (r-1)! .
+*/
+
+ll factorial(ll n){
+    if(n==0) return 1 ;
+    return n*factorial(n-1) ;
+}
+
+ll nCr(ll n , ll r){
+    return factorial(n) / (factorial(n-r) * factorial(r)) ;
+}
+
+void giveMeMyGloryBack() {
+    ll n ; cin >> n ; ll r = n/2 ; 
+    cout << (nCr(n,r) * factorial(r-1) * factorial(r-1)) / 2LL << endl ;
+}
